@@ -5,6 +5,7 @@
     "github": "https://github.com/Diego2985/farmadesign",
     "vercel": "https://farmadesign.vercel.app/",
     "image": "/images/imagen.png",
+    "category": "Desarrollo Web",
     "tech": ["React", "Tailwind", "Bootstrap"]
   },
   
@@ -14,6 +15,7 @@
     "github": "https://github.com/Diego2985/ecommerce-javascript",
     "vercel": "https://ecommerce-javascript-delta.vercel.app/",
     "image": "/images/imagen2.png",
+    "category": "Desarrollo Web",
     "tech": ["React", "JavaScript", "CSS"]
   },
   {
@@ -22,6 +24,7 @@
     "github": "https://github.com/Diego2985/calculadora-react",
     "vercel": "https://proyecto-calculadora-sooty.vercel.app/",
     "image": "/images/imagen3.png",
+    "category": "Proyectos propios",
     "tech": ["React", "CSS"]
   },
   {
@@ -30,6 +33,7 @@
     "github": "https://github.com/Diego2985/mini-blog",
     "vercel": "https://mini-blog.vercel.app/",
     "image": "/images/miniblog.png",
+     "category": "Proyectos propios",
     "tech": ["React", "GraphQL", "Apollo", "Tailwind"]
   },
   {
@@ -38,6 +42,7 @@
     "github": "https://github.com/Diego2985/Business-Premium",
     "vercel": "https://business-premium.vercel.app/",
     "image": "/images/imagen4.png",
+    "category": "Desarrollo Web",
     "tech": ["React", "Tailwind", "Framer Motion"]
   },
   {
@@ -46,6 +51,7 @@
   "github": "https://github.com/Diego2985/explore-argentina",
   "vercel": "https://explore-argentina.vercel.app/",
   "image": "/images/imagen5.png",
+  "category": "Desarrollo Web",
   "tech": [
     "React",
     "Vite",
