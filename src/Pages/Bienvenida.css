@@ -52,6 +52,36 @@ body:has(.bienvenida) {
   flex-direction: column;
   align-items: center;
   width: 100%;
+  transition:
+    opacity 750ms ease,
+    transform 750ms ease,
+    filter 750ms ease;
+}
+
+.bienvenida--exiting .bienvenida__content {
+  opacity: 0;
+  filter: blur(3px);
+  transform: scale(0.97);
+}
+
+.bienvenida__exit-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 175, 255, 0.4) 0%,
+      rgba(0, 80, 255, 0.28) 38%,
+      rgba(0, 8, 24, 0.96) 100%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 750ms ease;
+}
+
+.bienvenida--exiting .bienvenida__exit-overlay {
+  opacity: 1;
 }
 
 .bienvenida__emblem {
@@ -204,11 +234,103 @@ body:has(.bienvenida) {
   max-width: 100%;
   height: auto;
   filter:
-    hue-rotate(25deg)
-    saturate(1.7)
     drop-shadow(0 0 12px rgba(0, 132, 255, 0.7))
     drop-shadow(0 0 34px rgba(0, 90, 255, 0.35));
   animation: bienvenida-logo-pulse 3s ease-in-out infinite;
+}
+
+.bienvenida__audio-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(100% - 2rem, 24rem);
+  margin-top: clamp(1rem, 3vh, 1.5rem);
+  text-align: center;
+  animation: bienvenida-audio-control-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.bienvenida__audio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid rgba(0, 175, 255, 0.62);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(4, 20, 36, 0.96), rgba(0, 7, 17, 0.96));
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 175, 255, 0.06),
+    0 6px 20px rgba(0, 0, 0, 0.32);
+  color: #f0faff;
+  cursor: pointer;
+  font: inherit;
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.bienvenida__audio-button:hover:not(:disabled),
+.bienvenida__audio-button:focus-visible {
+  border-color: rgba(0, 200, 255, 0.98);
+  background: linear-gradient(145deg, rgba(0, 39, 67, 0.96), rgba(0, 12, 27, 0.98));
+  box-shadow:
+    0 0 10px rgba(0, 175, 255, 0.2),
+    0 0 26px rgba(0, 145, 255, 0.2),
+    inset 0 0 14px rgba(0, 175, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.bienvenida__audio-button:focus-visible {
+  outline: 2px solid #dff8ff;
+  outline-offset: 4px;
+}
+
+.bienvenida__audio-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.bienvenida__audio-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #00afff;
+  filter: drop-shadow(0 0 5px rgba(0, 175, 255, 0.32));
+}
+
+.bienvenida__audio-note {
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.075em;
+  color: #b7cbd9;
+}
+
+.bienvenida__audio-error {
+  color: #c3d6e2;
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: 0.66rem;
+}
+
+@keyframes bienvenida-audio-control-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes bienvenida-orbit-spin {
@@ -237,16 +359,12 @@ body:has(.bienvenida) {
   0%,
   100% {
     filter:
-      hue-rotate(25deg)
-      saturate(1.7)
       drop-shadow(0 0 12px rgba(0, 132, 255, 0.7))
       drop-shadow(0 0 34px rgba(0, 90, 255, 0.35));
   }
 
   50% {
     filter:
-      hue-rotate(25deg)
-      saturate(1.7)
       drop-shadow(0 0 20px rgba(0, 175, 255, 0.95))
       drop-shadow(0 0 48px rgba(0, 90, 255, 0.58));
   }
@@ -268,7 +386,31 @@ body:has(.bienvenida) {
   .bienvenida__orbit,
   .bienvenida__particle,
   .bienvenida__logo,
-  .bienvenida__identity {
+  .bienvenida__identity,
+  .bienvenida__audio-control {
     animation: none;
+  }
+
+  .bienvenida__content,
+  .bienvenida__exit-overlay {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bienvenida__audio-control {
+    margin-top: 1rem;
+  }
+
+  .bienvenida__audio-button {
+    min-height: 46px;
+    gap: 0.55rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.035em;
+  }
+
+  .bienvenida__audio-note {
+    font-size: 0.66rem;
   }
 }
