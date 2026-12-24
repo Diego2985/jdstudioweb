@@ -4,9 +4,9 @@ import logo from '../Assets/LogoNeon.svg';
 import './Bienvenida.css';
 
 const welcomeAudioByLanguage = {
-  es: '/audio/Bienvenido-es.mp3',
-  en: '/audio/Welcome-en.mp3',
-  pt: '/audio/Bem-vindo-pt.mp3',
+  es: '/audio/bienvenida-es.mp3',
+  en: '/audio/welcome-en.mp3',
+  pt: '/audio/welcome-pt.mp3',
 };
 
 const MAX_NO_AUDIO_WAIT_MS = 10000;
