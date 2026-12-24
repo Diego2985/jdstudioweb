@@ -1,0 +1,416 @@
+html:has(.bienvenida),
+body:has(.bienvenida) {
+  overflow-y: hidden;
+}
+
+.bienvenida {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(5, 28, 49, 0.62) 0%, transparent 48%),
+    #000;
+}
+
+.bienvenida::before,
+.bienvenida::after {
+  position: absolute;
+  width: min(24vw, 260px);
+  height: 1px;
+  content: '';
+  background: linear-gradient(90deg, transparent, #168bff, transparent);
+  box-shadow: 0 0 12px rgba(22, 139, 255, 0.8);
+}
+
+.bienvenida::before {
+  top: 16%;
+  left: 8%;
+}
+
+.bienvenida::after {
+  right: 8%;
+  bottom: 16%;
+}
+
+.bienvenida__glow {
+  position: absolute;
+  width: min(65vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(0, 105, 255, 0.12);
+  filter: blur(80px);
+}
+
+.bienvenida__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transition:
+    opacity 750ms ease,
+    transform 750ms ease,
+    filter 750ms ease;
+}
+
+.bienvenida--exiting .bienvenida__content {
+  opacity: 0;
+  filter: blur(3px);
+  transform: scale(0.97);
+}
+
+.bienvenida__exit-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 175, 255, 0.4) 0%,
+      rgba(0, 80, 255, 0.28) 38%,
+      rgba(0, 8, 24, 0.96) 100%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 750ms ease;
+}
+
+.bienvenida--exiting .bienvenida__exit-overlay {
+  opacity: 1;
+}
+
+.bienvenida__emblem {
+  position: relative;
+  display: grid;
+  width: clamp(180px, 30vw, 320px);
+  max-width: 70vw;
+  aspect-ratio: 1;
+  place-items: center;
+  perspective: 900px;
+}
+
+.bienvenida__identity {
+  max-width: 90vw;
+  margin-top: 0.75rem;
+  text-align: center;
+  animation: bienvenida-text-reveal 900ms ease-out 250ms both;
+}
+
+.bienvenida__title {
+  margin: 0;
+  color: #fff;
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: clamp(1.25rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+}
+
+.bienvenida__title-accent {
+  color: #00afff;
+  text-shadow: 0 0 14px rgba(0, 175, 255, 0.65);
+}
+
+.bienvenida__subtitle {
+  max-width: 36rem;
+  margin: 0.65rem 0 0;
+  color: #d7e8f4;
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: clamp(0.62rem, 1.8vw, 0.8rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+}
+
+.bienvenida__orbit {
+  --orbit-tilt: 68deg;
+
+  position: absolute;
+  inset: -13%;
+  border: 1px solid rgba(0, 175, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(0, 175, 255, 0.18);
+  transform: rotateX(var(--orbit-tilt)) rotateZ(0deg);
+  transform-style: preserve-3d;
+  animation: bienvenida-orbit-spin 12s linear infinite;
+}
+
+.bienvenida__orbit::before {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: #00afff;
+  border-left-color: rgba(0, 175, 255, 0.32);
+  border-radius: inherit;
+  content: '';
+  filter: drop-shadow(0 0 5px rgba(0, 175, 255, 0.95));
+}
+
+.bienvenida__orbit--secondary {
+  --orbit-tilt: 54deg;
+
+  inset: -22%;
+  border-color: rgba(0, 225, 255, 0.12);
+  box-shadow: 0 0 16px rgba(0, 175, 255, 0.12);
+  animation-duration: 8s;
+  animation-direction: reverse;
+}
+
+.bienvenida__orbit--secondary::before {
+  border-top-color: transparent;
+  border-right-color: #00e1ff;
+  border-bottom-color: rgba(0, 225, 255, 0.3);
+  filter: drop-shadow(0 0 6px rgba(0, 225, 255, 0.9));
+}
+
+.bienvenida__particles {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+}
+
+.bienvenida__particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #00afff;
+  box-shadow: 0 0 8px 2px rgba(0, 175, 255, 0.75);
+  animation: bienvenida-particle-float 2.8s ease-in-out infinite alternate;
+}
+
+.bienvenida__particle--one {
+  top: 10%;
+  left: 25%;
+  animation-delay: -0.5s;
+}
+
+.bienvenida__particle--two {
+  top: 25%;
+  right: 7%;
+  animation-duration: 3.4s;
+  animation-delay: -1.2s;
+}
+
+.bienvenida__particle--three {
+  top: 68%;
+  right: 12%;
+  animation-duration: 3.1s;
+  animation-delay: -0.8s;
+}
+
+.bienvenida__particle--four {
+  bottom: 8%;
+  left: 30%;
+  animation-duration: 3.7s;
+  animation-delay: -1.8s;
+}
+
+.bienvenida__particle--five {
+  top: 45%;
+  left: 3%;
+  animation-duration: 3.2s;
+  animation-delay: -1s;
+}
+
+.bienvenida__particle--six {
+  top: 12%;
+  right: 30%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 2.5s;
+  animation-delay: -1.5s;
+}
+
+.bienvenida__logo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 0 12px rgba(0, 132, 255, 0.7))
+    drop-shadow(0 0 34px rgba(0, 90, 255, 0.35));
+  animation: bienvenida-logo-pulse 3s ease-in-out infinite;
+}
+
+.bienvenida__audio-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(100% - 2rem, 24rem);
+  margin-top: clamp(1rem, 3vh, 1.5rem);
+  text-align: center;
+  animation: bienvenida-audio-control-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.bienvenida__audio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid rgba(0, 175, 255, 0.62);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(4, 20, 36, 0.96), rgba(0, 7, 17, 0.96));
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 175, 255, 0.06),
+    0 6px 20px rgba(0, 0, 0, 0.32);
+  color: #f0faff;
+  cursor: pointer;
+  font: inherit;
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.bienvenida__audio-button:hover:not(:disabled),
+.bienvenida__audio-button:focus-visible {
+  border-color: rgba(0, 200, 255, 0.98);
+  background: linear-gradient(145deg, rgba(0, 39, 67, 0.96), rgba(0, 12, 27, 0.98));
+  box-shadow:
+    0 0 10px rgba(0, 175, 255, 0.2),
+    0 0 26px rgba(0, 145, 255, 0.2),
+    inset 0 0 14px rgba(0, 175, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.bienvenida__audio-button:focus-visible {
+  outline: 2px solid #dff8ff;
+  outline-offset: 4px;
+}
+
+.bienvenida__audio-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.bienvenida__audio-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #00afff;
+  filter: drop-shadow(0 0 5px rgba(0, 175, 255, 0.32));
+}
+
+.bienvenida__audio-note {
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.075em;
+  color: #b7cbd9;
+}
+
+.bienvenida__audio-error {
+  color: #c3d6e2;
+  font-family: 'Montserrat', 'Avenir Next', Inter, sans-serif;
+  font-size: 0.66rem;
+}
+
+@keyframes bienvenida-audio-control-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bienvenida-orbit-spin {
+  from {
+    transform: rotateX(var(--orbit-tilt)) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(var(--orbit-tilt)) rotateZ(360deg);
+  }
+}
+
+@keyframes bienvenida-particle-float {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 5px, 0) scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0) scale(1.25);
+  }
+}
+
+@keyframes bienvenida-logo-pulse {
+  0%,
+  100% {
+    filter:
+      drop-shadow(0 0 12px rgba(0, 132, 255, 0.7))
+      drop-shadow(0 0 34px rgba(0, 90, 255, 0.35));
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 20px rgba(0, 175, 255, 0.95))
+      drop-shadow(0 0 48px rgba(0, 90, 255, 0.58));
+  }
+}
+
+@keyframes bienvenida-text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida__orbit,
+  .bienvenida__particle,
+  .bienvenida__logo,
+  .bienvenida__identity,
+  .bienvenida__audio-control {
+    animation: none;
+  }
+
+  .bienvenida__content,
+  .bienvenida__exit-overlay {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bienvenida__audio-control {
+    margin-top: 1rem;
+  }
+
+  .bienvenida__audio-button {
+    min-height: 46px;
+    gap: 0.55rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.035em;
+  }
+
+  .bienvenida__audio-note {
+    font-size: 0.66rem;
+  }
+}
